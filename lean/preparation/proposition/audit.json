@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "一基首项 k=1 与 Lean 的 n=0 逐一对应。双射不遗漏最初起点，也不把同一组三项计为不同起点。",
+      "clause": "infinitely-many-starting-indices",
+      "conclusion": "对同一组三项同时满足两次下降的起点集合是无穷的。任何固定的有限初段都可从证据中删去。",
+      "definitions": "一个起点在原文用 k 表示，在冻结目标中用 n 表示。自然数 n 与正整数 k 由 k=n+1 逐一对应。",
+      "dependencies": "无穷性仅用 Mathlib 的 Set.Infinite 表述。文献中的无穷多次由 Maynard 定理 1.1 的有限下极限提供。",
+      "hypotheses": "整个正整数域均可作原文起点。素数的递增编号给出后继两个位置，无需额外的存在性或大小条件。",
+      "nonvacuity": "Maynard 定理的有界跨度出现在无穷多个相异起点。舍去阈值尚小的有限前段后仍然留下无穷多个起点。",
+      "quantifiers": "原文问是否有无穷多个不同的正整数起点。Lean 的 Set.Infinite 对满足合取的起点集合量化。",
+      "scope_and_credit": "Erdős 与 Prachar 的第 256 页明确问递减三项的无穷性。1965 年第 204 页也把该无穷性与一步密度分句叙述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mathlib 的 nth_prime_zero_eq_two 给出第零项等于 2。冻结定义将它除以 1，并将后两项分别除以 2 和 3。",
+      "clause": "one-based-prime-ratios",
+      "conclusion": "Lean 的 u n、u (n+1)、u (n+2) 分别等于原文的 p_k/k、p_{k+1}/(k+1)、p_{k+2}/(k+2)。",
+      "definitions": "Nat.nth Nat.Prime 从零开始枚举素数。其自然数输出提升到实数，除以 n 的实数值加一，得到原文的 p_k/k。",
+      "dependencies": "Mathlib 的 Data.Nat.Nth 与 Data.Nat.Prime.Nth 提供零基递增枚举语义，实数强制转换保留素数和索引的数值。",
+      "hypotheses": "素数采用递增的自然顺序。由 n≥0 得到实数分母 n+1≥1，因而比较两个比值时正分母可直接交叉相乘。",
+      "nonvacuity": "自然数域的每个索引都能枚举到对应的素数。定义在最小索引处也给出实数比值，后继两项同样有定义。",
+      "quantifiers": "原文对每个正整数序号定义一个比值。Lean 的局部函数覆盖全部自然数，每个输入对应一个正整数序号。",
+      "scope_and_credit": "ErPr61 第 251 页定义第 k 个素数并给出素数定理的比值渐近式，第 255 页引入 u_k。Er65b 第 204 页使用同一定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 d_k=p_k/k，两个比值相等，首个谓词为假。原刊和冻结目标都排除此边界情况。",
+      "clause": "first-strict-decrease",
+      "conclusion": "Lean 的 u n > u (n + 1) 正好把第一项置于第二项之上，方向和严格性与原刊的第一个大于号一致。",
+      "definitions": "记 d_k=p_{k+1}−p_k。由正分母交叉相乘，首个大于号等价于 d_k<p_k/k，即间隔严格低于起点比值。",
+      "dependencies": "用 Maynard 定理 1.1 取 m=2 控制 d_k，再由 p_k/k∼log k 得到阈值发散。两条事实均适用于同一起点。",
+      "hypotheses": "起始序号 k=n+1≥1，两个分母均为正。Maynard 的有界跨度和素数定理用于书面证明，无需写成目标前提。",
+      "nonvacuity": "在跨度 p_{k+2}−p_k≤B 的无穷子序列上，d_k≤B 且 p_k/k 最终严格大于 B，首个大于号成立。",
+      "quantifiers": "无穷集合中的每个共同起点都要满足首项严格大于第二项。它与第二次下降在同一索引上合取。",
+      "scope_and_credit": "ErPr61 第 256 页的一步递减讨论已给出这一交叉相乘等价式。Maynard 的跨度定理使此比较能与下一次下降共享起点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三项中的首末比值严格递减时，中间项仍可能不满足链式条件。第二个局部谓词也排除末两项相等。",
+      "clause": "second-strict-decrease",
+      "conclusion": "Lean 的 u (n + 1) > u (n + 2) 保留中间项与末项之间的严格大于，并与第一步共享中间项。",
+      "definitions": "第二次下降由 d_{k+1}=p_{k+2}−p_{k+1}<p_{k+1}/(k+1) 刻画，其阈值是第二项的比值。",
+      "dependencies": "p_{k+2}−p_k=d_k+d_{k+1}，两间隔均正，故同一跨度界同时约束两段。素数定理给出两个局部阈值的增长。",
+      "hypotheses": "中间项的原文索引 k+1≥2，两个相关分母保持正值。p_{k+2}−p_k 是同一组三个素数的跨度。",
+      "nonvacuity": "同一有界跨度还给出 d_{k+1}≤B。p_{k+1}/(k+1) 同样趋于无穷，因此足够大时第二次下降也严格成立。",
+      "quantifiers": "在每个同一合格起点上还需验证第二项严格大于第三项。此处的后继索引从 n+1 移到 n+2。",
+      "scope_and_credit": "两次下降的联合结论由 Maynard 第 384 页定理 1.1 与素数定理推出，回答 ErPr61 第 256 页的递减三项提问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原串的薄空格和问号只负责题面标点。三项下标括号保留在 KaTeX 输出结构中，一基首项仍是 n=1。",
+      "clause": "chinese-statement-and-conjunction",
+      "conclusion": "中文版公式的两个严格大于号和下标 n、n+1、n+2 在 MathML 中完整呈现，分别对应 Lean 合取的两侧。",
+      "definitions": "中文假设将 p_n 定义为按从小到大排列的第 n 个素数，并指定 u_n=p_n/n 的值在实数域中。",
+      "dependencies": "指定的 KaTeX 0.19.1 用 strict 为 error 和 throwOnError 为 true 渲染两种语言各七处公式，并逐式比较 MathML。",
+      "hypotheses": "中英文均从一基正整数开始。冻结目标以 n+1 衔接原文编号，所以三个相邻位置在翻译与 Lean 中逐一对应。",
+      "nonvacuity": "中文的相邻三项共享同一起点，已核的有界跨度证明在无穷多个共同起点上同时实现两个严格大于号。",
+      "quantifiers": "中文题面的“无穷多个正整数”与英文和原刊的无穷性相同，Lean 经正整数与自然数的平移表达同一量词。",
+      "scope_and_credit": "中文版忠实呈现 Erdős 与 Prachar 所问的递减方向。1965 年同页的递增三项和一步下密度各有独立的论据。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6201eecb98869504bb09084caa0888d2faa98ec349e85308143ca557a3047c6",
+  "repository": "lean4human/L4H-20261215-055422-300F-ErdosPracharPrimeRatioInfinitelyManyDecreasingTriples",
+  "reviewer_operation": "site-review-vBZdQ1SzY55f9zVVyQFC82BP_ze71C-7Q-D1tD4LhSM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErPr61 第 251、255、256 页给出素数编号、比值与严格递减三项的无穷性提问，Er65b 第 204 页重述同一方向。ErPr61 第 255 页式 (14) 在指标差二时只比较两端，第 256 页的一步递减下密度也没有给出中间比值与两端的分别比较。对全部正整数 k 取 Lean 索引 n=k−1 即保持三个相邻项以及无穷性。Maynard 第 384 页定理 1.1 取 m=2 给出无穷多个共同起点上的跨度上界。对 j=k,k+1，交叉相乘得到 u_j>u_{j+1} 当且仅当 p_{j+1}−p_j<p_j/j。素数定理使两个右侧在充分大指标上同时超过固定上界，因而文献解答覆盖整个登记目标。",
+  "source_digest": "ff4c2e9ffef76f65964d357b551dc4ef463aa6a9af4cd80ce50213850159024c",
+  "target_id": "proposition"
+}

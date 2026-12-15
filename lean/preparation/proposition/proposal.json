@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many positive integers $n$ for which",
+      "id": "infinitely-many-starting-indices",
+      "lean_fragment": "Set.Infinite {n : ℕ | u n > u (n + 1) ∧ u (n + 1) > u (n + 2)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices in the paper start at $1$. For each integer $n\\ge 1$, $p_n$ is the $n$th prime in increasing order, and $u_n=p_n/n$ is a real number.",
+      "id": "one-based-prime-ratios",
+      "lean_fragment": "let u : ℕ → ℝ := fun n => (Nat.nth Nat.Prime n : ℝ) / ((n : ℝ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u_n>u_{n+1}",
+      "id": "first-strict-decrease",
+      "lean_fragment": "u n > u (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u_{n+1}>u_{n+2}",
+      "id": "second-strict-decrease",
+      "lean_fragment": "u (n + 1) > u (n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在无穷多个正整数 $n$ 满足\n\n$$u_n>u_{n+1}>u_{n+2}\\,?$$",
+      "id": "chinese-statement-and-conjunction",
+      "lean_fragment": "Set.Infinite {n : ℕ | u n > u (n + 1) ∧ u (n + 1) > u (n + 2)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-772b9a0ac07dc504da371076b319f6ffb192cc6a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition records every starting index at which both adjacent comparisons are strictly decreasing. At Lean index zero the sequence starts with the first prime divided by one.",
+      "credit": "Paul Erdős and Karl Prachar pose the question on page 256 of their paper published in 1962. Erdős repeats it on page 204 in 1965. James Maynard’s 2015 Theorem 1.1 and the prime number theorem together yield an affirmative answer.",
+      "motivation": "The ratio of the kth prime to its index can rise or fall when the index advances. Erdős and Prachar ask whether two consecutive strict falls occur at infinitely many starting indices.",
+      "statement": "Are there infinitely many positive integers $n$ for which\n\n$$u_n>u_{n+1}>u_{n+2}\\,?$$",
+      "title": "The Erdős–Prachar question on infinitely many strictly decreasing triples of consecutive prime-to-index ratios"
+    },
+    "zh": {
+      "contribution": "Lean 命题记录两次相邻比较均严格下降的起点，并断言该集合无穷。Lean 的零号索引对应第一项，也就是第一个素数除以一。",
+      "credit": "Paul Erdős 与 Karl Prachar 在 1962 年刊出的合著论文第 256 页提出此问，Erdős 于 1965 年第 204 页重述。James Maynard 2015 年的定理 1.1 与素数定理合起来给出肯定答案。",
+      "motivation": "素数与其序号之比在相邻项之间会升也会降。Erdős 和 Prachar 问是否有无穷多个起点发生连续两次严格下降。",
+      "statement": "是否存在无穷多个正整数 $n$ 满足\n\n$$u_n>u_{n+1}>u_{n+2}\\,?$$",
+      "title": "Erdős–Prachar 关于相邻三项素数与序号之比严格递减无穷多次的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-055422-300F-ErdosPracharPrimeRatioInfinitelyManyDecreasingTriples",
+  "review_scope": {
+    "boundary_cases": "Lean 的 n=0 合法。首三个比值为 2/1、3/2、5/3，第一步下降而第二步上升，因而零不在所求集合内。任一比较相等也不满足严格链。",
+    "correspondence": {
+      "conclusion": "存在无穷多个同一起点 k，使 u_k > u_{k+1} 和 u_{k+1} > u_{k+2} 同时成立。Lean 用同一集合条件的合取表达这两次比较。",
+      "correspondence": "正整数 k 与零基自然数 n 之间的双射 k=n+1 既保留后继关系也保留集合无穷性，因此原问的命题方向与冻结 Lean 目标等价。",
+      "definitions": "原文的 p_k 是按递增顺序的第 k 个素数。令 k=n+1，Lean 的 Nat.nth Nat.Prime n 就是 p_k，实数分母 ((n : ℝ) + 1) 就是 k。",
+      "hypotheses": "原文起点 k 是任意正整数。Lean 起点 n 取遍自然数，并由 n+1 给出同样的范围。所有分母为正，原题没有额外假设。",
+      "reviewer": "site-review-vBZdQ1SzY55f9zVVyQFC82BP_ze71C-7Q-D1tD4LhSM",
+      "scope": "固定目标对应独立的严格递减三项子问。1965 年同段的严格递增三项和相邻一步的密度各有各的文献依据。",
+      "source_statement": "ErPr61 第 256 页以“Eine andere Frage wäre, ob es unendlich oft vorkommen kann, daß”引出三个相邻比值严格递减。Er65b 第 204 页在严格递增和严格递减的三项提问中重述该方向。"
+    },
+    "dependencies": "冻结目标导入 Mathlib，使用自然数素数枚举、实数运算和 Set.Infinite。递减的书面佐证来自 Maynard 第 384 页定理 1.1 及素数定理。",
+    "domains": "原稿的一基索引在正整数中取值。Lean 的索引在 ℕ 中取值，素数和分母提升到 ℝ 以后作除法和大小比较。",
+    "nonvacuity": "合取要求同一起点，两个方向分开的无穷集合不能代入。Maynard 定理给出无穷多个三素数有界跨度，素数定理让这两个局部阈值同时超过跨度上界。",
+    "preparer": "site-publication-772b9a0ac07dc504da371076b319f6ffb192cc6a",
+    "reviewer": "site-review-vBZdQ1SzY55f9zVVyQFC82BP_ze71C-7Q-D1tD4LhSM",
+    "source_sha256": "ff4c2e9ffef76f65964d357b551dc4ef463aa6a9af4cd80ce50213850159024c",
+    "target_digest": "7e51366e68376cd64376da98f850726c4542d24045d2e287924539277d5295ac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Karl Prachar"
+    ],
+    "locator": "ErPr61, p. 256, question beginning “Eine andere Frage wäre”. Er65b, p. 204, decreasing alternative in the question about triples.",
+    "path": "README.md",
+    "prior_credit": "James Maynard’s unconditional Theorem 1.1 with index difference two gives infinitely many bounded spans of three consecutive primes. The prime number theorem then gives the two strict decreases.",
+    "revision": "772b9a0ac07dc504da371076b319f6ffb192cc6a",
+    "sha256": "ff4c2e9ffef76f65964d357b551dc4ef463aa6a9af4cd80ce50213850159024c"
+  },
+  "source_digest": "ff4c2e9ffef76f65964d357b551dc4ef463aa6a9af4cd80ce50213850159024c",
+  "sources": {
+    "README.md": {
+      "sha256": "ff4c2e9ffef76f65964d357b551dc4ef463aa6a9af4cd80ce50213850159024c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let u : ℕ → ℝ := fun n => (Nat.nth Nat.Prime n : ℝ) / ((n : ℝ) + 1)\n  Set.Infinite {n : ℕ | u n > u (n + 1) ∧ u (n + 1) > u (n + 2)}\n",
+    "state": "preparing",
+    "target_digest": "7e51366e68376cd64376da98f850726c4542d24045d2e287924539277d5295ac"
+  },
+  "target_id": "proposition"
+}
