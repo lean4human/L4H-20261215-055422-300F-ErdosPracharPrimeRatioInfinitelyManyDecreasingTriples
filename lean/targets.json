@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-055422-300F-ErdosPracharPrimeRatioInfinitelyManyDecreasingTriples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7e51366e68376cd64376da98f850726c4542d24045d2e287924539277d5295ac",
+      "source": {
+        "revision": "9e6e941d9aa1f4a2d220f01103ac4251ff1145e8",
+        "path": "README.md",
+        "sha256": "a6ec78ece8b88437b335b52574d41c2708bbe6aaf02e9dada0f87a8af57bb470",
+        "authors": [
+          "Paul Erdős",
+          "Karl Prachar"
+        ],
+        "locator": "ErPr61, p. 256, question beginning “Eine andere Frage wäre”. Er65b, p. 204, decreasing alternative in the question about triples.",
+        "prior_credit": "James Maynard’s unconditional Theorem 1.1 with index difference two gives infinitely many bounded spans of three consecutive primes. The prime number theorem then gives the two strict decreases."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many positive integers $n$ for which\n\n$$u_n>u_{n+1}>u_{n+2}\\,?$$",
+          "title": "The Erdős–Prachar question on infinitely many strictly decreasing triples of consecutive prime-to-index ratios",
+          "value": "The target identifies a precise ratio pattern that follows from bounded spans of three consecutive primes. It records exactly the infinitude asked for in the paper."
+        },
+        "zh": {
+          "statement": "是否存在无穷多个正整数 $n$ 满足\n\n$$u_n>u_{n+1}>u_{n+2}\\,?$$",
+          "title": "Erdős–Prachar 关于相邻三项素数与序号之比严格递减无穷多次的问题",
+          "value": "目标刻画三个连续素数的有界跨度所蕴含的比值模式，保留原题要求的无穷多次出现。"
+        }
+      }
+    }
+  }
 }
